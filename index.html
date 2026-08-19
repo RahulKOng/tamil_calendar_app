@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ta" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Calendar & Panchangam Pro 2026 | தமிழ் காலண்டர்</title>
+  <meta name="description" content="Worldwide Diaspora-enabled Tamil Daily & Monthly Calendar 2026. Instant Nalla Neram, Rahu Kalam, Suba Muhurtham, Gowri Panchangam, and custom photo calendar maker.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7a001e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Global Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="brand-section">
+        <div class="brand-icon">🕉️</div>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">Tamil Calendar Pro</h1>
+          <div class="brand-subtitle" data-i18n="appTagline">Global Diaspora-Enabled Daily & Monthly Almanac</div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <!-- City Selector -->
+        <div class="location-badge" title="Click to change location">
+          <span>📍</span>
+          <select id="city-select" style="background: transparent; border: none; color: white; font-weight: 700; font-size: 0.85rem; cursor: pointer; outline: none;">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+        <button id="btn-gps-detect" class="btn-lang" title="Auto-detect current GPS coordinates" style="padding: 0.4rem 0.6rem;">🛰️ GPS</button>
+        <button id="btn-lang-toggle" class="btn-lang">English</button>
+        <button id="btn-theme-toggle" class="btn-theme" title="Toggle Dark/Light Mode">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Secondary Navigation Tabs -->
+  <nav class="tabs-bar">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="daily">📅 <span data-i18n="dailyTab">Daily Sheet</span></button>
+      <button class="tab-btn" data-tab="monthly">🗓️ <span data-i18n="monthlyTab">Monthly View</span></button>
+      <button class="tab-btn" data-tab="muhurtham">👑 <span data-i18n="muhurthamTab">Suba Muhurtham</span></button>
+      <button class="tab-btn" data-tab="horai">⏳ <span data-i18n="horaiTab">Gowri & Horai</span></button>
+      <button class="tab-btn highlight" data-tab="studio">🎨 <span data-i18n="studioTab">Custom Calendar Studio</span></button>
+      <button class="tab-btn" data-tab="services">🙏 <span data-i18n="servicesTab">Purohit & Astro Services</span></button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+    
+    <!-- Top Header Ad Unit (Monetization Slot 1) -->
+    <div class="ad-slot-card" style="margin-bottom: 1.25rem; min-height: 90px; background: #fafafa;">
+      <span class="ad-badge" data-i18n="adNotice">Sponsored Announcement</span>
+      <div style="font-weight: 700; color: #1e3a8a; font-size: 0.95rem;">
+        🌟 Special Auspicious Pooja & Homam Booking for Tamil Diaspora (USA, UK, Singapore, UAE)
+      </div>
+      <a href="#services" onclick="openBookingModal('homam')" class="ad-sponsor-link">Book Verified Vedic Priests Online →</a>
+    </div>
+
+    <!-- Diaspora Timezone Notice -->
+    <div class="diaspora-banner" id="diaspora-banner-text">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- TAB 1: DAILY SHEET VIEW -->
+    <section id="panel-daily" class="tab-content-panel">
+      <div class="daily-grid">
+        
+        <!-- Left Col: The Traditional Tear-Off Calendar Sheet -->
+        <div class="calendar-sheet">
+          <div class="sheet-top-hanger"></div>
+          
+          <div class="sheet-header">
+            <div class="sheet-date-nav">
+              <button id="btn-prev-day" class="nav-arrow-btn" title="Previous Day">◀</button>
+              <div>
+                <div class="sheet-gregorian-month" id="sheet-greg-month">August 2026</div>
+                <div class="sheet-tamil-year" id="sheet-tamil-year">பராபவ வருடம்</div>
+              </div>
+              <button id="btn-next-day" class="nav-arrow-btn" title="Next Day">▶</button>
+            </div>
+            <button id="btn-today" class="btn-lang" style="margin-top: 4px; font-size: 0.75rem;" data-i18n="today">Today</button>
+          </div>
+
+          <div class="sheet-main-body">
+            <!-- Big Day Date Box -->
+            <div class="date-display-hero">
+              <div>
+                <div class="day-name-badge" id="hero-day-name">புதன்</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Wednesday</div>
+              </div>
+              
+              <div>
+                <div class="gregorian-big-day" id="hero-greg-day">19</div>
+              </div>
+
+              <div class="tamil-date-box">
+                <div class="tamil-month-name" id="hero-tamil-month">ஆவணி</div>
+                <div class="tamil-date-number" id="hero-tamil-date">3</div>
+              </div>
+            </div>
+
+            <!-- Auspicious Alert Banner -->
+            <div id="sheet-special-alert" class="special-alert-banner" style="display: none;">
+              <!-- Dynamic alert -->
+            </div>
+
+            <!-- 4 Essential Auspicious / Inauspicious Timings -->
+            <div class="timing-highlight-grid">
+              <div class="timing-card good">
+                <div class="timing-title"><span>✨</span> <span data-i18n="nallaNeram">Nalla Neram</span></div>
+                <div class="timing-value" id="val-nalla-neram" style="font-size: 0.95rem;">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+
+              <div class="timing-card danger">
+                <div class="timing-title"><span>⚠️</span> <span data-i18n="rahuKalam">Rahu Kalam</span></div>
+                <div class="timing-value" id="val-rahu-kalam">12:00 PM - 01:30 PM</div>
+              </div>
+
+              <div class="timing-card warning">
+                <div class="timing-title"><span>⌛</span> <span data-i18n="yamagandam">Yamagandam</span></div>
+                <div class="timing-value" id="val-yamagandam">07:30 AM - 09:00 AM</div>
+              </div>
+
+              <div class="timing-card good">
+                <div class="timing-title"><span>🌿</span> <span data-i18n="kuligai">Kuligai</span></div>
+                <div class="timing-value" id="val-kuligai">01:30 PM - 03:00 PM</div>
+              </div>
+            </div>
+
+            <!-- Core Panchangam Table -->
+            <table class="panchangam-table">
+              <tbody>
+                <tr>
+                  <td class="label-col" data-i18n="tithi">Tithi</td>
+                  <td class="val-col" id="val-tithi">சப்தமி (வளர்பிறை)</td>
+                </tr>
+                <tr>
+                  <td class="label-col" data-i18n="nakshatram">Nakshatram</td>
+                  <td class="val-col" id="val-nakshatram">விசாகம்</td>
+                </tr>
+                <tr>
+                  <td class="label-col" data-i18n="yogam">Yogam</td>
+                  <td class="val-col" id="val-yogam">சித்த யோகம்</td>
+                </tr>
+                <tr>
+                  <td class="label-col" data-i18n="karanam">Karanam</td>
+                  <td class="val-col" id="val-karanam">வனசை</td>
+                </tr>
+                <tr>
+                  <td class="label-col" data-i18n="chandrashtamam">Chandrashtamam</td>
+                  <td class="val-col" id="val-chandrashtamam" style="color: #b91c1c; font-weight: 800;">மீனம் ராசி</td>
+                </tr>
+                <tr>
+                  <td class="label-col" data-i18n="soolam">Soolam & Parigaram</td>
+                  <td class="val-col" id="val-soolam">வடக்கு (பரிகாரம்: பால்)</td>
+                </tr>
+                <tr>
+                  <td class="label-col">Sun Timings</td>
+                  <td class="val-col" id="val-sunrise-sunset">🌅 05:57 AM | 🌇 06:28 PM</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+        <!-- Right Col: High-Ticket Lead Gen & Monetization Widgets -->
+        <div class="sidebar-col">
+          
+          <!-- High-Ticket Astrologer & Purohit Booking Widget -->
+          <div class="service-card">
+            <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">🪔</div>
+            <h3 class="service-card-title" data-i18n="bookPurohit">Book Purohit / Astrologer</h3>
+            <p class="service-card-desc" data-i18n="purohitTagline">
+              Verified Vedic Priests for Gruhapravesam, Marriage, Horoscope Matching & Online Pooja worldwide.
+            </p>
+            <button class="btn-primary-cta" onclick="openBookingModal('general')">
+              <span>🙏</span> <span data-i18n="getConsultation">Book Consultation</span>
+            </button>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem;">
+              ⚡ Available in Chennai, Bengaluru, USA, UK, Singapore & Online Video Call
+            </div>
+          </div>
+
+          <!-- Wedding & Function Vendor Lead Magnet -->
+          <div class="service-card" style="border-color: #f59e0b;">
+            <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">👑</div>
+            <h3 class="service-card-title" style="color: #92400e;" data-i18n="weddingVendorTitle">Planning a Function?</h3>
+            <p class="service-card-desc" data-i18n="weddingVendorDesc">
+              Get matched with trusted Kalyana Mandapams, Catering Services, and Photographers for your Muhurtham date.
+            </p>
+            <button class="btn-whatsapp-cta" onclick="openBookingModal('wedding')">
+              <span>💬</span> <span data-i18n="requestQuotes">Get Free Vendor Quotes</span>
+            </button>
+          </div>
+
+          <!-- Custom Wall Calendar Studio Teaser Card -->
+          <div class="service-card" style="border-color: var(--primary-gold); background: #fffcf0;">
+            <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">🖼️</div>
+            <h3 class="service-card-title" data-i18n="makeCalendar">Custom Photo Calendar</h3>
+            <p class="service-card-desc" data-i18n="makeCalendarDesc">
+              Design a printable Tamil wall calendar with your family photo & auspicious dates.
+            </p>
+            <button class="btn-primary-cta" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%);" onclick="document.querySelector('[data-tab=studio]').click();">
+              <span>🎨</span> <span data-i18n="createCalendarNow">Create Custom Calendar</span>
+            </button>
+          </div>
+
+          <!-- In-Feed Ad Unit 300x250 (Monetization Slot 2) -->
+          <div class="ad-slot-card" style="min-height: 250px;">
+            <span class="ad-badge" data-i18n="adNotice">Sponsored Announcement</span>
+            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">
+              Authentic Thanjavur Paintings & Brass Pooja Idols
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+              Direct from artisans in Tamil Nadu. Worldwide express shipping with insured packaging.
+            </p>
+            <button class="btn-lang" style="background: var(--deep-maroon); color: white;" onclick="openBookingModal('merchandise')">
+              Explore Collection →
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: MONTHLY VIEW -->
+    <section id="panel-monthly" class="tab-content-panel" style="display: none;">
+      <div class="month-view-container">
+        
+        <div class="month-view-controls">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button id="btn-prev-month" class="nav-arrow-btn" style="background: var(--deep-maroon);">◀</button>
+            <h2 id="month-view-title" style="font-size: 1.5rem; font-weight: 800; color: var(--deep-maroon);">August 2026</h2>
+            <button id="btn-next-month" class="nav-arrow-btn" style="background: var(--deep-maroon);">▶</button>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all" data-i18n="allFilters">All Days</button>
+            <button class="filter-pill" data-filter="muhurtham" data-i18n="filterMuhurtham">Suba Muhurtham</button>
+            <button class="filter-pill" data-filter="amavasai" data-i18n="filterAmavasai">Amavasai</button>
+            <button class="filter-pill" data-filter="pournami" data-i18n="filterPournami">Pournami</button>
+            <button class="filter-pill" data-filter="pradosham" data-i18n="filterPradosham">Pradosham</button>
+            <button class="filter-pill" data-filter="sashti" data-i18n="filterSashti">Sashti</button>
+            <button class="filter-pill" data-filter="ekadashi" data-i18n="filterEkadashi">Ekadashi</button>
+            <button class="filter-pill" data-filter="holidays" data-i18n="filterHolidays">Govt Holidays</button>
+          </div>
+        </div>
+
+        <!-- 7-Column Day Header -->
+        <div class="month-calendar-grid" style="margin-bottom: 6px;">
+          <div class="grid-day-header" style="background: #991b1b;">ஞாயிறு (SUN)</div>
+          <div class="grid-day-header">திங்கள் (MON)</div>
+          <div class="grid-day-header">செவ்வாய் (TUE)</div>
+          <div class="grid-day-header">புதன் (WED)</div>
+          <div class="grid-day-header">வியாழன் (THU)</div>
+          <div class="grid-day-header">வெள்ளி (FRI)</div>
+          <div class="grid-day-header">சனி (SAT)</div>
+        </div>
+
+        <!-- Grid Cells Container -->
+        <div class="month-calendar-grid" id="month-grid-cells">
+          <!-- Injected by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: SUBA MUHURTHAM SCHEDULE -->
+    <section id="panel-muhurtham" class="tab-content-panel" style="display: none;">
+      <div class="month-view-container" id="muhurtham-list-container">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 4: GOWRI & HORAI CALCULATOR -->
+    <section id="panel-horai" class="tab-content-panel" style="display: none;">
+      <div class="month-view-container">
+        <h2 style="color: var(--deep-maroon); margin-bottom: 0.5rem;">⏳ கௌரி பஞ்சாங்கம் & சுப ஹோரைகள் (Gowri & Planetary Horai)</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Calculated dynamically from the exact local sunrise for your selected city.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div>
+            <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">🌞 பகல் கௌரி பஞ்சாங்கம் (Day Gowri)</h3>
+            <table class="panchangam-table">
+              <thead>
+                <tr style="background: var(--bg-sand); font-weight: 800;">
+                  <td style="padding: 0.5rem 1rem;">நேரம் (Time)</td>
+                  <td style="padding: 0.5rem 1rem;">கௌரி (Gowri)</td>
+                  <td style="padding: 0.5rem 1rem;">நிலை (Nature)</td>
+                </tr>
+              </thead>
+              <tbody id="gowri-list-table">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <h3 style="color: var(--primary-gold); margin-bottom: 0.75rem;">🪐 சுப ஹோரைகள் (Planetary Horas)</h3>
+            <table class="panchangam-table">
+              <thead>
+                <tr style="background: var(--bg-sand); font-weight: 800;">
+                  <td style="padding: 0.5rem 1rem;">நேரம் (Time)</td>
+                  <td style="padding: 0.5rem 1rem;">ஹோரை (Horai)</td>
+                  <td style="padding: 0.5rem 1rem;">பயன் (Significance)</td>
+                </tr>
+              </thead>
+              <tbody id="horai-list-table">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CUSTOM CALENDAR MAKER STUDIO -->
+    <section id="panel-studio" class="tab-content-panel" style="display: none;">
+      <div class="studio-layout">
+        
+        <!-- Controls Panel -->
+        <div class="studio-panel">
+          <h2 style="color: var(--deep-maroon); font-size: 1.35rem; margin-bottom: 1rem;">🎨 Calendar Studio</h2>
+          
+          <div class="form-group">
+            <label class="form-label" data-i18n="uploadPhoto">Upload Photo (Family / Deity)</label>
+            <input type="file" id="studio-photo-upload" accept="image/*" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select Year</label>
+            <select id="studio-year" class="form-control">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select Month</label>
+            <select id="studio-month" class="form-control">
+              <option value="1">January (தை / மார்கழி)</option>
+              <option value="2">February (மாசி / தை)</option>
+              <option value="3">March (பங்குனி / மாசி)</option>
+              <option value="4">April (சித்திரை / பங்குனி)</option>
+              <option value="5">May (வைகாசி / சித்திரை)</option>
+              <option value="6">June (ஆணி / வைகாசி)</option>
+              <option value="7">July (ஆடி / ஆணி)</option>
+              <option value="8" selected>August (ஆவணி / ஆடி)</option>
+              <option value="9">September (புரட்டாசி / ஆவணி)</option>
+              <option value="10">October (ஐப்பசி / புரட்டாசி)</option>
+              <option value="11">November (கார்த்திகை / ஐப்பசி)</option>
+              <option value="12">December (மார்கழி / கார்த்திகை)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="calendarTheme">Calendar Theme</label>
+            <select id="studio-theme" class="form-control">
+              <option value="gold" data-i18n="themeGold">Traditional Divine Gold</option>
+              <option value="maroon" data-i18n="themeFestive">Festive Maroon</option>
+              <option value="modern" data-i18n="themeModern">Modern Elegance (Indigo)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Header Caption / Family Name</label>
+            <input type="text" id="studio-caption" class="form-control" value="ஸ்ரீ லக்ஷ்மி கடாட்சம் • சுபமஸ்து" placeholder="Enter custom heading">
+          </div>
+
+          <button id="btn-download-studio" class="btn-primary-cta" style="margin-bottom: 0.75rem;">
+            <span>📥</span> <span data-i18n="downloadPDF">Download High-Res PDF/PNG</span>
+          </button>
+
+          <button class="btn-whatsapp-cta" onclick="openBookingModal('print-calendar')">
+            <span>📦</span> <span data-i18n="printOrder">Order Laminated Wall Print</span>
+          </button>
+        </div>
+
+        <!-- Canvas Preview Area -->
+        <div class="studio-preview-box">
+          <canvas id="calendar-canvas" width="1200" height="1600"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 6: PUROHIT & ASTROLOGY SERVICES -->
+    <section id="panel-services" class="tab-content-panel" style="display: none;">
+      <div class="month-view-container">
+        <div style="text-align: center; max-width: 720px; margin: 0 auto 2.5rem auto;">
+          <h2 style="color: var(--deep-maroon); font-size: 1.8rem; margin-bottom: 0.5rem;">🙏 வேதியர் & ஜோதிட சேவைகள் (Purohit & Astro Services)</h2>
+          <p style="color: var(--text-muted);">
+            Connecting Tamil families in India and worldwide with verified, experienced Vedic priests for all sacred life milestones.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+          
+          <div class="service-card" style="text-align: left;">
+            <div style="font-size: 2rem;">📜</div>
+            <h3 class="service-card-title" style="font-size: 1.2rem;">ஜாதக பொருத்தம் (Horoscope Matching)</h3>
+            <p class="service-card-desc">10 பொருத்தம், தோஷங்கள் (செவ்வாய்/ராகு-கேது) மற்றும் தசா சந்திப்பு விரிவான கணிப்பு அறிக்கை.</p>
+            <div style="font-weight: 800; font-size: 1.25rem; color: var(--deep-maroon); margin-bottom: 0.75rem;">₹500 / $25 USD</div>
+            <button class="btn-primary-cta" onclick="openBookingModal('horoscope')">Book Consultation →</button>
+          </div>
+
+          <div class="service-card" style="text-align: left;">
+            <div style="font-size: 2rem;">🏡</div>
+            <h3 class="service-card-title" style="font-size: 1.2rem;">கிரகப்பிரவேசம் (Housewarming Ceremony)</h3>
+            <p class="service-card-desc">கணபதி ஹோமம், நவகிரக ஹோமம், வாஸ்து சாந்தி மற்றும் கோ பூஜை முழுமையான வைதீக முறை.</p>
+            <div style="font-weight: 800; font-size: 1.25rem; color: var(--deep-maroon); margin-bottom: 0.75rem;">From ₹5,000 / $150 USD</div>
+            <button class="btn-primary-cta" onclick="openBookingModal('gruhapravesam')">Book Purohit →</button>
+          </div>
+
+          <div class="service-card" style="text-align: left;">
+            <div style="font-size: 2rem;">💍</div>
+            <h3 class="service-card-title" style="font-size: 1.2rem;">திருமண புரோகிதர் (Wedding Purohit)</h3>
+            <p class="service-card-desc">நிச்சயதார்த்தம் முதல் தாலி கட்டு வரை பாரம்பரிய முறைப்படி தலைமை தாங்கும் சிறந்த புரோகிதர்கள்.</p>
+            <div style="font-weight: 800; font-size: 1.25rem; color: var(--deep-maroon); margin-bottom: 0.75rem;">Custom Package</div>
+            <button class="btn-primary-cta" onclick="openBookingModal('wedding')">Inquire Now →</button>
+          </div>
+
+          <div class="service-card" style="text-align: left;">
+            <div style="font-size: 2rem;">👶</div>
+            <h3 class="service-card-title" style="font-size: 1.2rem;">நாமகரணம் & ஆயுஷ் ஹோமம் (Baby Ceremonies)</h3>
+            <p class="service-card-desc">குழந்தையின் நட்சத்திரத்திற்கு ஏற்ப சுப பெயர் தேர்வு மற்றும் முதலாம் ஆண்டு ஆயுஷ் ஹோம வைபவம்.</p>
+            <div style="font-weight: 800; font-size: 1.25rem; color: var(--deep-maroon); margin-bottom: 0.75rem;">From ₹3,500 / $100 USD</div>
+            <button class="btn-primary-cta" onclick="openBookingModal('naming')">Book Ceremony →</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lead Capture & Consultation Booking Modal -->
+  <div id="booking-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+      <h3 style="color: var(--deep-maroon); margin-bottom: 0.5rem;" data-i18n="bookPurohit">Book Purohit / Consultation</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Fill in your details below to instantly connect with our priest coordination team on WhatsApp.
+      </p>
+
+      <form onsubmit="handleBookingSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="name">Full Name</label>
+          <input type="text" id="booking-name" class="form-control" required placeholder="e.g. Karthik Raman">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="phone">WhatsApp Phone Number</label>
+          <input type="tel" id="booking-phone" class="form-control" required placeholder="e.g. +91 98765 43210 / +1 408...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="serviceType">Select Required Service</label>
+          <select id="booking-service" class="form-control">
+            <option value="Horoscope Matching">ஜாதக பொருத்தம் (Horoscope Matching)</option>
+            <option value="Gruhapravesam Purohit">கிரகப்பிரவேச புரோகிதர் (Housewarming)</option>
+            <option value="Wedding Purohit">திருமண புரோகிதர் (Marriage Ceremony)</option>
+            <option value="Baby Naming Ceremony">நாமகரணம் / ஆயுஷ் ஹோமம்</option>
+            <option value="Custom Wall Calendar Order">அச்சிடப்பட்ட காலண்டர் ஆர்டர்</option>
+            <option value="Vasthu Consultation">வாஸ்து & பொது ஆலோசனை</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="city">Your City / Country</label>
+          <input type="text" id="booking-city" class="form-control" placeholder="e.g. Chennai / San Jose / London / Singapore">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Date / Special Notes</label>
+          <textarea id="booking-notes" class="form-control" rows="2" placeholder="Any specific muhurtham date or requirements..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-whatsapp-cta">
+          <span>💬</span> <span data-i18n="submitBooking">Proceed to WhatsApp Booking</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Ad / CTA Banner (Monetization Slot 3) -->
+  <div class="sticky-footer-banner">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span style="font-size: 1.5rem;">📱</span>
+      <div>
+        <div style="font-weight: 800; font-size: 0.9rem; color: var(--deep-maroon);">Install Tamil Calendar PWA App</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="offlineReady">Works offline without internet. Add to home screen!</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+      <button class="btn-lang" style="background: var(--deep-maroon); color: white;" onclick="openBookingModal('app')">Quick Consult</button>
+      <button class="btn-lang" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4 class="footer-title">Tamil Calendar Pro</h4>
+        <p style="font-size: 0.85rem; line-height: 1.6; color: #9ca3af;">
+          The next-generation Tamil Daily & Monthly Almanac engineered for global Tamil speakers. 100% automated mathematical astronomical precision.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Quick Timings</h4>
+        <ul class="footer-links">
+          <li><a href="#daily" onclick="document.querySelector('[data-tab=daily]').click();">Nalla Neram Today</a></li>
+          <li><a href="#daily" onclick="document.querySelector('[data-tab=daily]').click();">Rahu Kalam & Yamagandam</a></li>
+          <li><a href="#muhurtham" onclick="document.querySelector('[data-tab=muhurtham]').click();">Tamil Muhurtham Dates 2026</a></li>
+          <li><a href="#horai" onclick="document.querySelector('[data-tab=horai]').click();">Gowri Panchangam 2026</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Services & Marketplace</h4>
+        <ul class="footer-links">
+          <li><a href="#services" onclick="openBookingModal('purohit')">Book Purohit in Chennai & USA</a></li>
+          <li><a href="#services" onclick="openBookingModal('horoscope')">Horoscope Matching Online</a></li>
+          <li><a href="#studio" onclick="document.querySelector('[data-tab=studio]').click();">Create Custom Photo Calendar</a></li>
+          <li><a href="#services" onclick="openBookingModal('mandapam')">Wedding Mandapam Booking</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Accuracy Notice</h4>
+        <p style="font-size: 0.8rem; color: #9ca3af; line-height: 1.5;">
+          All Panchangam coordinates and sunrise calculations are based on standard Drik astronomical algorithms and Lahiri Ayanamsa, automatically calibrated to the user's geographical latitude and longitude.
+        </p>
+      </div>
+    </div>
+
+    <div style="max-width: 1280px; margin: 2rem auto 0 auto; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; font-size: 0.8rem; color: #6b7280;">
+      Copyright &copy; 2026 Tamil Calendar & Panchangam Pro. Built for High Performance & Zero Maintenance.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/panchangam-engine.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/calendar-maker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
